@@ -9,13 +9,26 @@ It consists of two separate modules (names subject to change):
 
 ## DarttHost
 
+The `DarttHost` class will consume a DARTT `.json` file on init as a required constructor argument. The `json` will be checked for validity - if invalid, all members will fail with a code indicating initialization failure.
+
+The class will, at minimum contain a traversable symbol tree composed of DARTT symbol elements, and a dict allowing each member to be accessed by name.
+
+The host class, via the transport layer, will have `write`, `read`, and `sync` communication primitives. 
 
 
 ## Transport Layer
 
+`dartt_host` will include a transport layer to handle communications. The following communication modes will be used to start:
+
+- Serial, via the serial cross platform dependency
+- TCP and UDP, via tinycsocket
+
+The physical layer selection will be switchable and selected with a member function of the `DarttHost` class. Serial also will have at least two byte stuffing options, as implemented in the [byte stuffing](external/byte-stuffing/) dependency (COBS and HDLC).
+
+
 ## Dartt Extract
 
-The primary goal of the extraction utility is to create a single source of truth for `.json` formats
+The primary goal of the extraction utility is to create a single source of truth for `.json` formats to be shared across multiple tools (command line tools, dashboards, etc).
 
 ## DARTT Dashboard
 
